@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Text Filter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+        <a class="navbar-brand" href="#">Chatfilter.in</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/">Home</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="/about/">About Me</a>
+            
+
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="/contact/">Contact me</a>
+            </li>
+            
+        </ul>
+        </div>
+        <nav class="navbar bg-body-tertiary">
+  <div class="container-fluid">
+    <form class="d-flex" role="search">
+      <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+      <button class="btn btn-outline-success" type="submit">Search</button>
+    </form>
+  </div>
+</nav>
+    </div>
+    </nav>
+  
+<div class="alert alert-success alert-dismissible fade show" role="alert">
+  <strong>Hello User</strong><br>Thanks for coming to our website
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+<form action='/analyze' method='post'>{% csrf_token %}
+<div class="container">
+  <label for="exampleFormControlTextarea1" class="form-label">Example textarea</label>
+  <textarea class="form-control" name='text'  id="exampleFormControlTextarea1" rows="9"></textarea>
+  
+  <div class="form-check form-switch">
+  <input class="form-check-input" type="checkbox"  name="removepunc" role="switch" id="switchCheckChecked1" >
+  <label class="form-check-label" for="switchCheckChecked1">Remove Punctuations</label><br>
+  
+  <input class="form-check-input" type="checkbox"  name="fullcaps" role="switch" id="switchCheckChecked2" >
+  <label class="form-check-label" for="switchCheckChecked2">UPPERCASE</label><br>
+  
+  <input class="form-check-input" type="checkbox"  name="newlineremover" role="switch" id="switchCheckChecked3" >
+  <label class="form-check-label" for="switchCheckChecked3">NewLineRemove</label><br>
+  
+  <input class="form-check-input" type="checkbox"  name="extraspaceremover" role="switch" id="switchCheckChecked4" >
+  <label class="form-check-label" for="switchCheckChecked4">Remove Extra Space</label><br>
+  
+  <input class="form-check-input" type="checkbox" name="count" role="switch" id="switchCheckChecked5" >
+  <label class="form-check-label" for="switchCheckChecked5">Count Text</label><br>
+  </div>
+  <button type="Submit" class="btn btn-dark mt-2">Analyze Text</button>
+  
+</div>
+
+</form>
+
+<h1></h1>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
